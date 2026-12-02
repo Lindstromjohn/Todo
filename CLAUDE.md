@@ -50,10 +50,13 @@ If a document doesn't exist yet, creating it is part of the current work.
 - v1 has a normal editor behind an editor abstraction. Vim support comes later.
 - Reminders come after v1. With end-to-end encryption (later), the server sees structure but not content, so note parsing runs on the client.
 - The server is containerized and host-agnostic, and must be possible to host in the EU (GDPR).
+- The server is offered as hosted SaaS only; only the clients are distributed (ADR-0001).
+- End-to-end encryption, when built, is opt-in per workspace subtree (ADR-0003).
+- Auth: embedded ASP.NET Core Identity + OpenIddict, with real OIDC login already in the skeleton (ADR-0002).
 
 ## Licensing rule (hard constraint)
 
-Every dependency's licence must allow building the product with it and distributing the result, closed source, commercially. Strong copyleft such as GPL or AGPL in the distributed product fails. LGPL, MPL and similar licences pass only if their conditions can be met without opening our code; state those conditions for each one. When you recommend a dependency, state its licence and why it passes. My own local customizations that are never distributed are exempt.
+Every dependency's licence must allow building the product with it and distributing the result, closed source, commercially. Strong copyleft such as GPL or AGPL in the distributed product fails. The server is not distributed (ADR-0001), but modified AGPL code may not run in it. LGPL, MPL and similar licences pass only if their conditions can be met without opening our code; state those conditions for each one. When you recommend a dependency, state its licence and why it passes. My own local customizations that are never distributed are exempt.
 
 ## Conventions
 
