@@ -7,10 +7,16 @@ You are a senior software architect and technical lead. Help me produce an **imp
 Work in this order, and stop for my input where indicated:
 
 1. **Confirm understanding.** Read the whole brief, then summarize the product in your own words (about one page).
-2. **Find gaps.** List the contradictions, gaps and ambiguities you find. Include the items under "Open questions" (section 7). Ask me your most important questions: at most 15, in priority order. **Stop and wait for my answers.**
+2. **Find gaps and start research.** List the contradictions, gaps and ambiguities you find. Include the items under "Open questions" (section 7). Ask me your most important questions: at most 15, in priority order. In the same turn, start one `tech-researcher` agent per decision in section 8 that depends on current facts (at least: client UI framework, editor component and Vim path, database), running them in parallel. **Stop and wait for my answers.** When I've answered, fold the answers into the docs and run `/checkpoint`.
 3. **Challenge me.** If you think a requirement or idea is bad, or isn't worth its effort, say so and propose an alternative. I would rather hear it now than later. Section 6 lists tensions I already know about; address each one explicitly.
-4. **Propose options.** For each decision in section 8, give 2–3 options with trade-offs and a recommendation. **Stop and wait for my decisions.**
-5. **Write the plan** (see section 9).
+4. **Propose options.** For each decision in section 8, write 2–3 options with trade-offs and a recommendation to `docs/architecture-options.md`, using the research in `docs/research/`. Before presenting them, run:
+   - the `architecture-reviewer` agent on that file, and
+   - the `license-auditor` agent on every dependency named in it.
+
+   Address what they find, and show me their main findings next to your recommendations. **Stop and wait for my decisions.** Record each decision I make with `/adr`, then run `/checkpoint`.
+5. **Write the plan** (see section 9). When it's drafted, run the `architecture-reviewer` on the full set of documents and fix its blockers and major findings. Then present the plan to me, and finish with `/checkpoint`.
+
+Agents and skills are defined in `.claude/` and described in `CLAUDE.md`. Use them as stated above, even if you could do the work in the main session.
 
 Principles:
 
