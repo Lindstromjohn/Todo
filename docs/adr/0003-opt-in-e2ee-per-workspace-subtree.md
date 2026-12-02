@@ -1,6 +1,6 @@
 # 0003. End-to-end encryption is opt-in, per workspace subtree
 
-- Status: Accepted
+- Status: Accepted (key-scope statement superseded by 0013)
 - Date: 2026-12-02
 - Requirements: FR-14, FR-50, FR-61, NFR-07, NFR-11
 - Related: docs/research/sync-and-e2ee.md

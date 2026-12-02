@@ -37,7 +37,7 @@ Source: `docs/brief.md` plus the user's answers of 2026-12-02 (questions Q1–Q1
 | FR-22 | Completed todos are hidden from default views, can be shown with a filter, searched and restored, and are kept indefinitely. | Now (filter: Next) |
 | FR-23 | Optional deadline: either a date ("floating", the same calendar day in any time zone) or a date and time (stored as a UTC instant plus the IANA time zone it was set in). | Next |
 | FR-24 | A todo can be a list: child todos to any depth. Each list can be viewed on its own. | Next |
-| FR-25 | Recurring todos, with completion history kept per occurrence. Semantics are still open (OQ-05). | Later |
+| FR-25 | Recurring todos, with completion history kept per occurrence. Semantics are still open (OQ-11). | Later |
 | FR-26 | Desktop quick capture: an in-app capture box reachable by one keyboard shortcut. It targets the default workspace or a quickly picked one. | Now |
 | FR-27 | Global desktop hotkey and tray icon for quick capture. Best effort on Wayland. | Next |
 | FR-28 | Mobile quick capture and a cross-workspace todo view. | Later |
@@ -48,7 +48,7 @@ Source: `docs/brief.md` plus the user's answers of 2026-12-02 (questions Q1–Q1
 | ID | Requirement | Scope |
 |---|---|---|
 | FR-30 | Create and edit Markdown notes in a workspace. | Now |
-| FR-31 | Editor style: Markdown source with syntax highlighting and light live styling (bold looks bold, larger headings, dimmed markers). Line-based, not WYSIWYG. | Now (highlighting), Next (live styling) |
+| FR-31 | Editor style: Markdown source with syntax highlighting and light live styling (bold looks bold, larger headings, dimmed markers). Line-based, not WYSIWYG. The editor is chosen by spike (ADR-0007). | Now (highlighting), Next (live styling) |
 | FR-32 | The `%todo` inline command creates a todo in the note's workspace. | Now |
 | FR-33 | A todo created from a note links to its source line. The link can be followed both ways: todo → note line, and line → todo. | Now |
 | FR-34 | The todo owns its own text and state after creation. The note line keeps its original wording, and the editor shows the linked todo's live status (and current title if it differs) next to the line (ADR-0004). | Now (status), Next (title) |
@@ -83,7 +83,9 @@ Source: `docs/brief.md` plus the user's answers of 2026-12-02 (questions Q1–Q1
 | FR-62 | Real-time collaboration and offline sync. | Later |
 | FR-63 | Vim mode in the editor. The required depth is open (OQ-09). | Later |
 | FR-64 | Web client. | Out (API stays web-friendly) |
-| FR-65 | Configuration through YAML with good defaults. Only a minimal settings file is needed in the skeleton. | Now (minimal), Next (rest) |
+| FR-65 | Configuration: only what a requirement names is configurable. Per-user typed settings are stored on the server, with a settings UI and an optional YAML view on desktop (ADR-0015). The skeleton has a local `settings.yaml` (server URL, log level). | Now (minimal), Next (rest) |
+| FR-66 | Note version history (restore older versions). | Out for v1 (Q-A); the notes table must allow adding a revision table later |
+| FR-67 | Attachments and large files via object storage. There is no storage abstraction until this is built (Q-B). | Later |
 
 ## Non-functional requirements
 
@@ -101,4 +103,6 @@ Source: `docs/brief.md` plus the user's answers of 2026-12-02 (questions Q1–Q1
 | NFR-10 | Concurrency: every save carries its base revision. A stale save is rejected, and the client shows a compare/merge prompt or saves a conflict copy. Nothing is lost silently (ADR-0005). | Now |
 | NFR-11 | Encryption-ready: content is stored in a payload envelope (format, key id, algorithm). Note parsing runs on the client. Login is separate from key material. | Now (structure) |
 | NFR-12 | Code quality: modules by domain, explicit interfaces, nullable enabled, warnings as errors, tests with features, CI on every push. | Now |
-| NFR-13 | Observability: structured logging, health endpoint, migration strategy. Exact scope is decided in step 3/4 (brief tension 6.6). | Now (TBD) |
+| NFR-13 | Operational basics: JSON logs with correlation IDs, health endpoints, separate migration step, enforced content-free logging (ADR-0018). OpenTelemetry and a log backend in phase 3. | Now (basics), Next (rest) |
+| NFR-14 | Unsaved note buffers are kept in a local draft file and restored after a crash or restart, so a lost connection never loses typing (ADR-0012). | Now |
+| NFR-15 | CI licence gate: fails on non-permissive licences or maintenance-fee agreements in NuGet/npm lockfiles, and generates a notices file (ADR-0018). | Now |
