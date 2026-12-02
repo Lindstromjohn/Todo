@@ -1,0 +1,69 @@
+# CLAUDE.md
+
+## Project
+
+This is a todo-centric app for organizing life and work. The todo is the central concept; notes, workspaces and tags exist to create todos, give them context, and help find them. A key feature: inline commands in notes (e.g. `%todo …`) create todos that stay linked to the line they came from.
+
+It is built in C#: a server as a modular monolith, a cross-platform desktop client first, mobile later. It is single-user at first, but designed for multiple users, sharing and commercial use.
+
+## Current phase: DESIGN
+
+We are producing the implementation plan. **Do not write application code** unless I explicitly ask for it, for example a throwaway spike to test a risky assumption. Spikes go in `spikes/` and are never treated as production code.
+
+Phases: 1) plan → 2) walking skeleton → 3) CI/CD and operations → 4) feature milestones. Update this section when the phase changes.
+
+## Key documents
+
+Read the relevant documents before answering design questions. Keep them current, because they hold the project's state, not the chat.
+
+- `docs/brief.md`: the original brief, covering requirements, decisions so far, known tensions, open questions and the process to follow. **Start here.**
+- `docs/requirements.md`: cleaned-up requirements with IDs (FR-xx, NFR-xx), each labelled now, later or out of scope.
+- `docs/domain-model.md`: entities, relationships and invariants.
+- `docs/architecture.md`: once it exists, the single source of truth for the architecture.
+- `docs/adr/`: architecture decision records, one per decision.
+- `docs/implementation-plan.md`: milestones, tasks, definition of done, risks.
+- `docs/open-questions.md`: everything still unresolved.
+
+If a document doesn't exist yet, creating it is part of the current work.
+
+## How to work with me
+
+- **Ask before assuming.** If a requirement is ambiguous, ask. Don't silently pick an interpretation. Batch questions and list them in priority order.
+- **Challenge me.** If an idea is bad, or isn't worth its effort, say so and propose an alternative.
+- **Present options for real decisions.** Give 2–3 options with trade-offs and a recommendation, then wait for my choice.
+- **Record decisions.** When I make a decision, write or update an ADR, and update the affected documents in the same step.
+- **Prefer simplicity.** Lean toward flexibility only where a concrete requirement justifies it. For each abstraction, name the requirement it serves.
+- **Label scope.** Mark everything as build now, design now / build later, or out of scope.
+- **Verify, don't recall.** Check library features, platform support and licences against current sources, and cite them.
+
+## Agents and skills (in `.claude/`)
+
+- `tech-researcher`: use it for any decision that depends on current facts about technology. Run one per topic, in parallel when there are several. Results go to `docs/research/`.
+- `architecture-reviewer`: run it on options, ADRs and the plan before asking me to approve them.
+- `license-auditor`: run it whenever a dependency is proposed or added, and before a milestone is closed.
+- Skill `adr`: use it to record every decision. Skill `checkpoint`: use it at the end of every session.
+
+## Settled decisions (details in `docs/brief.md`)
+
+- The database is the source of truth. Notes are Markdown text, internal to the app (stored in the database unless an ADR says otherwise), and can be exported as Markdown.
+- v1 requires a connection, but is designed so offline use and sync can be added later.
+- v1 has a normal editor behind an editor abstraction. Vim support comes later.
+- Reminders come after v1. With end-to-end encryption (later), the server sees structure but not content, so note parsing runs on the client.
+- The server is containerized and host-agnostic, and must be possible to host in the EU (GDPR).
+
+## Licensing rule (hard constraint)
+
+Every dependency's licence must allow building the product with it and distributing the result, closed source, commercially. Strong copyleft such as GPL or AGPL in the distributed product fails. LGPL, MPL and similar licences pass only if their conditions can be met without opening our code; state those conditions for each one. When you recommend a dependency, state its licence and why it passes. My own local customizations that are never distributed are exempt.
+
+## Conventions
+
+- **ADRs:** `docs/adr/NNNN-kebab-title.md`, with the sections Status, Context, Options considered, Decision and Consequences. Never rewrite an accepted ADR; supersede it with a new one.
+- **Diagrams:** Mermaid inside the Markdown files.
+- **Requirements:** refer to them by ID (e.g. "satisfies FR-07") in ADRs and plan tasks.
+- **Writing:** concise. Prefer tables and lists over long prose in design documents.
+
+## Code standards (for when implementation starts)
+
+- C# on current .NET LTS, with nullable reference types enabled and warnings treated as errors.
+- Organize by domain: modules own their data and expose explicit interfaces, with no reaching into another module's internals. Each module should be extractable into a separate service later.
+- Tests are written alongside features. The walking skeleton includes a CI pipeline that builds, tests and lints on every push.
