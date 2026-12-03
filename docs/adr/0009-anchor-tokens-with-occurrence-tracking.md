@@ -1,6 +1,6 @@
 # 0009. Link note lines to todos with anchor tokens and server-side occurrence tracking
 
-- Status: Accepted
+- Status: Accepted (collision clause superseded by 0020)
 - Date: 2026-12-02
 - Requirements: FR-32–FR-37, NFR-10
 - Related: ADR-0004 (semantics), ADR-0005, ADR-0003, docs/architecture-options.md D4

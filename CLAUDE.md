@@ -6,9 +6,9 @@ This is a todo-centric app for organizing life and work. The todo is the central
 
 It is built in C#: a server as a modular monolith, a cross-platform desktop client first, mobile later. It is single-user at first, but designed for multiple users, sharing and commercial use.
 
-## Current phase: DESIGN
+## Current phase: WALKING SKELETON (phase 2)
 
-We are producing the implementation plan. **Do not write application code** unless I explicitly ask for it, for example a throwaway spike to test a risky assumption. Spikes go in `spikes/` and are never treated as production code.
+The plan is approved (`docs/implementation-plan.md`, milestones M2a and M2b). Application code is written **only slice by slice, following the way of working below**: a brief with a design sketch that I approve first, then uncommitted changes for local review. Spikes still go in `spikes/` and are never production code.
 
 Phases: 1) plan → 2) walking skeleton → 3) CI/CD and operations → 4) feature milestones. Update this section when the phase changes.
 
@@ -22,6 +22,10 @@ Read the relevant documents before answering design questions. Keep them current
 - `docs/architecture.md`: once it exists, the single source of truth for the architecture.
 - `docs/adr/`: architecture decision records, one per decision.
 - `docs/implementation-plan.md`: milestones, tasks, definition of done, risks.
+- `docs/way-of-working.md`: how we build together (slices, design sketches, local review, git rules).
+- `docs/code-standards.md`: code standards and conventions (ADR-0021). Follow them in every slice. Key principles: highly structured, readable over concise, reuse deliberately (ask me when the duplication/complexity trade-off is unclear).
+- `docs/codebase-map.md`: where things live in the code (created with the first code slice).
+- `docs/STATUS.md`: where we are and what's next. Read it at the start of a session.
 - `docs/open-questions.md`: everything still unresolved.
 
 If a document doesn't exist yet, creating it is part of the current work.
@@ -35,6 +39,16 @@ If a document doesn't exist yet, creating it is part of the current work.
 - **Prefer simplicity.** Lean toward flexibility only where a concrete requirement justifies it. For each abstraction, name the requirement it serves.
 - **Label scope.** Mark everything as build now, design now / build later, or out of scope.
 - **Verify, don't recall.** Check library features, platform support and licences against current sources, and cite them.
+
+## Way of working for implementation (details: `docs/way-of-working.md`)
+
+- **Build in slices** of ~300–400 changed lines (one concern, with tests), one slice open at a time.
+- **Before any code, post a slice brief with a design sketch and wait for my approval.** The sketch covers file structure, types and their responsibilities, members vs non-member/static functions, signatures, data flow and the tests.
+- **Work on a local branch and leave changes uncommitted.** Post a guided tour (where to start reading, call path, decisions made while coding, what you're unsure about) so I can review locally in my IDE.
+- **Git (hard rules):** never commit unless I give permission for that specific task. Never push, open or merge PRs, delete branches or change anything on the remote without my explicit instruction. This applies to documentation changes too.
+- **Stop and ask** if the work outgrows the brief, needs to deviate from an ADR or the architecture, adds a dependency, touches code outside the slice, or fails in a way you don't understand.
+- **No subagents writing code** and no bulk refactors without my explicit go-ahead.
+- **Keep `docs/codebase-map.md` current.** At each milestone close, list the areas I haven't reviewed recently and offer a tour. It's your responsibility that I don't lose touch with the codebase.
 
 ## Agents and skills (in `.claude/`)
 
@@ -68,7 +82,7 @@ Every dependency's licence must allow building the product with it and distribut
 - **Requirements:** refer to them by ID (e.g. "satisfies FR-07") in ADRs and plan tasks.
 - **Writing:** concise. Prefer tables and lists over long prose in design documents.
 
-## Code standards (for when implementation starts)
+## Code standards (details: `docs/code-standards.md`, ADR-0021)
 
 - C# on current .NET LTS, with nullable reference types enabled and warnings treated as errors.
 - Organize by domain: modules own their data and expose explicit interfaces, with no reaching into another module's internals. Each module should be extractable into a separate service later.

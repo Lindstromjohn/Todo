@@ -42,6 +42,7 @@ Source: `docs/brief.md` plus the user's answers of 2026-12-02 (questions Q1–Q1
 | FR-27 | Global desktop hotkey and tray icon for quick capture. Best effort on Wayland. | Next |
 | FR-28 | Mobile quick capture and a cross-workspace todo view. | Later |
 | FR-29 | Home-screen widget: one tap creates a todo. | Later |
+| FR-75 | Delete a todo (tombstone), with an undo toast. No trash or undelete view in v1. Completing a todo also offers undo. | Now |
 
 ### Notes and inline commands
 
@@ -54,7 +55,7 @@ Source: `docs/brief.md` plus the user's answers of 2026-12-02 (questions Q1–Q1
 | FR-34 | The todo owns its own text and state after creation. The note line keeps its original wording, and the editor shows the linked todo's live status (and current title if it differs) next to the line (ADR-0004). | Now (status), Next (title) |
 | FR-35 | If a `%todo` line is deleted, its todo survives and is marked "source removed". Undo in the editor restores the link (ADR-0004). | Now |
 | FR-36 | If a note is deleted, the user chooses whether to keep, complete or delete its open todos (ADR-0004). | Next |
-| FR-37 | A note-linked todo can be moved to another workspace or under another parent todo, and keeps its link. Users without access to the note see "source not shared" (ADR-0004). | Next |
+| FR-37 | A note-linked todo can be moved to another workspace (F2) or under another parent todo (F4), and keeps its link. Users without access to the note see "source not shared" (ADR-0004). | Next |
 | FR-38 | Further commands and syntax (tags, deadline, target workspace) can be added through a command-handler registry. | Next |
 | FR-39 | A note can be exported as Markdown. | Next |
 | FR-68 | Several notes open at once in tabs; each tab keeps its cursor, scroll position and undo history. | Next |
@@ -104,7 +105,7 @@ Source: `docs/brief.md` plus the user's answers of 2026-12-02 (questions Q1–Q1
 | NFR-04 | Mobile: Android first, iOS later. Share logic (models, API client, parser, view models). Mobile UI may have its own screens. Widgets may be native (Kotlin/Swift). | Later |
 | NFR-05 | Language: mainly C#. Exceptions must be justified: the editor package is TypeScript on CodeMirror 6 (ADR-0019); home-screen widgets in Kotlin/Swift (Later). | Now |
 | NFR-06 | Licensing: dependencies must allow closed-source commercial distribution of the clients. The server is not distributed (hosted SaaS only, ADR-0001), but no modified AGPL code may run in it. | Now |
-| NFR-07 | GDPR: data export, erasure (including from backups and shared workspaces), data minimization, EU hosting possible. No note or todo content in logs. | Now (logging rule), Next (rest) |
+| NFR-07 | GDPR: data export, erasure (including from backups and shared workspaces), data minimization, EU hosting possible. No note or todo content in server or client logs. | Now (logging rule), Next (export, erasure and deletion journal in M3a; shared-workspace erasure with sharing) |
 | NFR-08 | Server is containerized and host-agnostic. | Now |
 | NFR-09 | Offline-ready: client-generated UUIDv7 IDs, a revision on every mutable entity, tombstones, a server change log and idempotent mutations (see `docs/research/sync-and-e2ee.md`). | Now |
 | NFR-10 | Concurrency: every save carries its base revision. A stale save is rejected, and the client shows a compare/merge prompt or saves a conflict copy. Nothing is lost silently (ADR-0005). | Now |

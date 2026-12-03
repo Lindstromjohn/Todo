@@ -185,6 +185,20 @@ internal sealed class WbPane : DockPanel
         _web.WebMessageReceived += (_, e) => { var body2 = e.Body ?? "{}"; Dispatcher.UIThread.Post(() => _ = OnMessage(body2)); };
         _web.AttachedToVisualTree += (_, _) =>
             _web.Navigate(new Uri(Path.Combine(AppContext.BaseDirectory, "web", "dist", "index.html")));
+        // Experiment (Linux): accept drops at the Avalonia level, because on X11 an Avalonia drag never
+        // reaches the embedded WebKitGTK view. The text is handed to the editor over the bridge.
+        DragDrop.SetAllowDrop(this, true);
+        AddHandler(DragDrop.DragOverEvent, (_, e) => { e.DragEffects = DragDropEffects.Copy; e.Handled = true; });
+        AddHandler(DragDrop.DropEvent, (_, e) => { e.Handled = true; OnAvaloniaDrop(e.DataTransfer.TryGetText()); });
+    }
+
+    void OnAvaloniaDrop(string? text)
+    {
+        var m = System.Text.RegularExpressions.Regex.Match((text ?? "").Trim(), @"^\[\[(.+)\]\]$");
+        _w.Log($"Avalonia drop on pane {Number}: '{text}' (editor open: {_current is not null})");
+        if (!m.Success) return;
+        if (_current is null) { if (_notes.ContainsKey(m.Groups[1].Value)) Open(m.Groups[1].Value); }
+        else _ = _web.InvokeScript($"spike.wbInsert({J(text!.Trim())})");
     }
 
     public void WhenReady(Action a) { if (_ready) a(); else _onReady.Add(a); }

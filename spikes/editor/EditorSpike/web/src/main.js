@@ -375,7 +375,16 @@ export function wbOpen(id, text) {
   wbShow(id);
   post({ type: 'opened', id });
 }
+let wbCurrent = null;
+// Experiment (Linux): insert text dropped at the Avalonia level at the cursor of the visible editor.
+export function wbInsert(text) {
+  const e = wbCurrent && editors[wbCurrent]; if (!e) return;
+  const pos = e.view.state.selection.main.head;
+  e.view.dispatch({ changes: { from: pos, insert: text }, selection: { anchor: pos + text.length }, userEvent: 'input.drop' });
+  e.view.focus();
+}
 export function wbShow(id) {
+  wbCurrent = id;
   for (const k in editors) editors[k].view.dom.parentElement.style.display = k === id ? 'block' : 'none';
   editors[id].view.requestMeasure(); editors[id].view.focus();
 }

@@ -109,7 +109,21 @@ The user wants tabs, several editors at once, a note tree, and todo views (globa
 | Live todo list embedded in the text (a `%todos` line → block widget) | Works. Toggling in the list updates the chips |
 | Navigating to a local file URL with a `#fragment` | **Fails silently** (page never loads). Use a plain URL and configure via the bridge |
 
-**Conclusion:** the boundary costs are real but small and solvable. The bridge needs a few app-level messages beyond the editor ones: focus, drop-open and shortcuts. No airspace limitation was found on macOS. Windows and Linux still need checking (OQ-18).
+## Windows check (2026-12-03, manual)
+- **Machine:** a friend's x64 Windows laptop (real hardware, not a VM). Self-contained `win-x64` build, cross-published from the Mac. The WebView2 runtime was already installed.
+- **Finding:** the first build crashed on start for `cm`/`wb` (`InvalidOperationException: Unable to create child window for native control host. Application manifest with supported OS list might be required`). Avalonia's `NativeControlHost`, which `NativeWebView` uses on Windows, needs an **application manifest declaring Windows 10/11 support** (`supportedOS {8e0f7a12-…}`). AvaloniaEdit didn't need it. Fixed by adding `app.manifest` to the spike; the production desktop project must include it from the start (task 2a.1).
+- **Result:** with the manifest, CodeMirror and the workbench work fine on Windows. **The user approved the Windows behaviour.** No automated benchmark numbers were collected on Windows; 2a.0 (CI runners) and 2b.9 still cover that.
+- **Linux:** see the Linux check below.
+
+## Linux check (2026-12-03, Docker container on the Mac)
+- **Setup:** Ubuntu 24.04 arm64 container with WebKitGTK 4.1 on a virtual X11 screen (Xvfb, software rendering, no GPU), viewed in the browser through noVNC. Files: `spikes/editor/linux/` (`Dockerfile`, `entrypoint.sh`, `run.sh`). WebKit's sandbox is disabled inside the container (`WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1`); not relevant to a real desktop.
+- **Automated results (CodeMirror):** self-test all pass. Cold start 1.35 s (< 2 s). Keystroke handling p95 3 ms. Keystroke → next frame p95 19 ms. Bridge round trip p95 1 ms. Anchor sync 36 ms (< 50 ms; 2 ms on the Mac; software rendering). Memory ~300 MB.
+- **Manual (user):** text editing works. The note list felt sluggish, expected with software rendering streamed over VNC; not representative. (The spike's list has no hover styling on any platform.)
+- **Finding: drag and drop from the Avalonia note list into the web view doesn't work on Linux/X11.** Every drag ended with `DragDropEffects.None`: on X11, Avalonia's drag stays within Avalonia's own controls and never reaches the embedded WebKitGTK window. **Fix (verified by the user):** accept the drop at the Avalonia level on the pane and pass it to the editor over the bridge (`wbInsert`, or open the note in an empty pane). This works independently of each web engine's drag support.
+- **Still open:** Wayland session (the container is X11 only), real x64 hardware for feel and performance, desktop shortcuts (browser-intercepted in noVNC), input methods, display scaling.
+
+
+**Conclusion:** the boundary costs are real but small and solvable. The bridge needs a few app-level messages beyond the editor ones: focus, drop-open and shortcuts. No airspace limitation was found on macOS. Windows was checked manually and approved; Linux was checked in a container, with one finding (drag and drop must be handled in Avalonia). See both sections above (OQ-18).
 
 ## Effort estimate (production editor, CodeMirror)
 | Item | Estimate (agent-assisted) |
