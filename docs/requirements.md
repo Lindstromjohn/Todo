@@ -48,7 +48,7 @@ Source: `docs/brief.md` plus the user's answers of 2026-12-02 (questions Q1–Q1
 | ID | Requirement | Scope |
 |---|---|---|
 | FR-30 | Create and edit Markdown notes in a workspace. | Now |
-| FR-31 | Editor style: Markdown source with syntax highlighting and light live styling (bold looks bold, larger headings, dimmed markers). Line-based, not WYSIWYG. The editor is chosen by spike (ADR-0007). | Now (highlighting), Next (live styling) |
+| FR-31 | Editor style: Markdown source with syntax highlighting and light live styling (bold looks bold, larger headings, dimmed markers). Line-based, not WYSIWYG. The editor is CodeMirror 6 (ADR-0019). Markdown markers (`###`, `**`) are hidden except on the line being edited (Obsidian-style). | Now (highlighting), Next (live styling, hidden markers) |
 | FR-32 | The `%todo` inline command creates a todo in the note's workspace. | Now |
 | FR-33 | A todo created from a note links to its source line. The link can be followed both ways: todo → note line, and line → todo. | Now |
 | FR-34 | The todo owns its own text and state after creation. The note line keeps its original wording, and the editor shows the linked todo's live status (and current title if it differs) next to the line (ADR-0004). | Now (status), Next (title) |
@@ -57,6 +57,13 @@ Source: `docs/brief.md` plus the user's answers of 2026-12-02 (questions Q1–Q1
 | FR-37 | A note-linked todo can be moved to another workspace or under another parent todo, and keeps its link. Users without access to the note see "source not shared" (ADR-0004). | Next |
 | FR-38 | Further commands and syntax (tags, deadline, target workspace) can be added through a command-handler registry. | Next |
 | FR-39 | A note can be exported as Markdown. | Next |
+| FR-68 | Several notes open at once in tabs; each tab keeps its cursor, scroll position and undo history. | Next |
+| FR-69 | Several editors visible at once (split panes); a note can be dropped onto a pane to open it there. | Next |
+| FR-70 | A tree of the workspace's notes (and sub-workspaces) beside the editor; dragging a note into the text inserts a link. | Next |
+| FR-71 | Per-note todo view: a `%todos` line renders a live list of the note's todos inside the text, and/or a side panel. | Next |
+| FR-72 | Desktop view of all todos across workspaces. | Next |
+| FR-73 | Nested lists (sublists): Tab/Shift+Tab indent, Enter continues the list. Whether an indented `%todo` creates a child todo is OQ-23. | Next |
+| FR-74 | Fenced code blocks (```` ``` ````) are recognised and highlighted by language. | Next |
 
 ### Tags and categories
 
@@ -91,11 +98,11 @@ Source: `docs/brief.md` plus the user's answers of 2026-12-02 (questions Q1–Q1
 
 | ID | Requirement | Scope |
 |---|---|---|
-| NFR-01 | Performance: notes up to 200 KB stay smooth; up to 50,000 todos per user; keystroke-to-screen < 16 ms; desktop cold start < 2 s; todo views load < 200 ms. | Now (measured from skeleton on) |
+| NFR-01 | Performance: notes up to 200 KB stay smooth; up to 50,000 todos per user; **editor work per keystroke < 16 ms (p95), with the result visible within one frame of the editor's web view** (reworded 2026-12-03, ADR-0019; the web view draws at ~60 Hz); desktop cold start < 2 s; todo views load < 200 ms. | Now (measured from skeleton on) |
 | NFR-02 | Parsing never blocks typing. It runs incrementally or in the background on the client. | Now |
 | NFR-03 | Desktop platforms: Windows 10+, macOS 13+, Linux (Ubuntu 22.04+, current Fedora) on X11, or on Wayland through XWayland. Native Wayland when the framework supports it stably. | Now |
 | NFR-04 | Mobile: Android first, iOS later. Share logic (models, API client, parser, view models). Mobile UI may have its own screens. Widgets may be native (Kotlin/Swift). | Later |
-| NFR-05 | Language: mainly C#. Exceptions must be justified (e.g. widgets, web-based editor glue). | Now |
+| NFR-05 | Language: mainly C#. Exceptions must be justified: the editor package is TypeScript on CodeMirror 6 (ADR-0019); home-screen widgets in Kotlin/Swift (Later). | Now |
 | NFR-06 | Licensing: dependencies must allow closed-source commercial distribution of the clients. The server is not distributed (hosted SaaS only, ADR-0001), but no modified AGPL code may run in it. | Now |
 | NFR-07 | GDPR: data export, erasure (including from backups and shared workspaces), data minimization, EU hosting possible. No note or todo content in logs. | Now (logging rule), Next (rest) |
 | NFR-08 | Server is containerized and host-agnostic. | Now |

@@ -20,3 +20,4 @@
 | [0016](0016-modular-monolith-with-host-unit-of-work.md) | Modular monolith with a host-owned unit of work for note saves | Accepted | 2026-12-02 |
 | [0017](0017-separate-workspace-and-todo-trees.md) | Keep workspaces and list todos as two separate trees with clear rules | Accepted | 2026-12-02 |
 | [0018](0018-minimal-ops-basics-in-skeleton.md) | Minimal operational basics in the walking skeleton | Accepted | 2026-12-02 |
+| [0019](0019-codemirror-6-desktop-editor.md) | Use CodeMirror 6 in Avalonia's NativeWebView as the desktop editor | Accepted | 2026-12-03 |

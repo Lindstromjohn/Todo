@@ -1,12 +1,13 @@
 # Open questions
 
 In priority order. Resolved items are removed and recorded in an ADR or in `requirements.md`.
+Resolved on 2026-12-03: OQ-05 (ADR-0019).
 Resolved on 2026-12-02: OQ-01 (ADR-0017), OQ-02 (ADR-0009, ADR-0010), OQ-03 (ADR-0013), OQ-04 (ADR-0014), OQ-06 and OQ-07 (`docs/dependencies.md`), OQ-08 (ADR-0015), OQ-09 (ADR-0018).
 
 | ID | Question | Resolved by | When |
 |---|---|---|---|
-| OQ-05 | Editor choice: the result of the macOS spike, CodeMirror 6 in NativeWebView vs AvaloniaEdit (ADR-0007, thresholds in architecture-options D2). | Spike, then the user | Before M2b |
-| OQ-18 | Does the Linux web view use WebKitGTK or WPE? Does the CodeMirror editor pass the NFR-01 thresholds on Linux via XWayland? | Early test in the walking skeleton (ADR-0007) | M2b |
+| OQ-18 | Does CodeMirror in the web view pass NFR-01 and the anchor checks on Linux (WebKitGTK 4.1 via XWayland) and Windows (WebView2)? Are there airspace, focus or shortcut differences from macOS? If Linux fails, fall back to AvaloniaEdit (ADR-0007, ADR-0019). | Early test in the walking skeleton | M2b |
+| OQ-23 | Sublists: does an indented `%todo` under another `%todo` line create a child todo (FR-24, FR-73)? What happens when a line is re-indented later? | User | Before the lists milestone |
 | OQ-19 | Desktop refresh-token storage: review `ktsu.CredentialCache` (MIT, low maturity) or write thin wrappers over Keychain/DPAPI/libsecret, behind `ITokenStore`. | license-auditor + implementation | M2a |
 | OQ-20 | Does `OpenIddict.Client.SystemIntegration` work on Linux (browser launch, redirect)? | Test in M2a | M2a |
 | OQ-17 | Shared-workspace erasure: when the owner of a shared workspace deletes their account, transfer, detach or delete? Proposed: transfer if a member accepts, else detach members' items and delete the rest. | User | Before the sharing milestone |

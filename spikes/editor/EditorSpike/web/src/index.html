@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>CM spike</title>
+<style>
+  html, body { margin: 0; height: 100%; font-family: -apple-system, system-ui, sans-serif; }
+  #wrap { display: grid; grid-template-columns: 3fr 2fr; height: 100%; }
+  #a, #b { height: 100%; overflow: hidden; border-right: 1px solid #ddd; }
+  .cm-editor { height: 100%; font-size: 14px; }
+  .cm-scroller { font-family: -apple-system, system-ui, sans-serif; line-height: 1.5; }
+  .cm-content { padding: 12px 16px; }
+  .h1 { font-size: 1.6em; font-weight: 700; } .h2 { font-size: 1.35em; font-weight: 700; }
+  .h3 { font-size: 1.15em; font-weight: 700; } .h4, .h5, .h6 { font-weight: 700; }
+  .strong { font-weight: 700; } .em { font-style: italic; }
+  .code { font-family: ui-monospace, Menlo, monospace; background: #f2f2f2; }
+  .dim { opacity: .4; }
+  .pending { background: #fff8e1; }
+  .chip { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 9px; font-size: 12px;
+          background: #e3f2fd; color: #0d47a1; cursor: pointer; user-select: none; }
+  .chip.done { background: #e8f5e9; color: #1b5e20; } .chip.ref { border: 1px dashed #888; }
+  .chip.unknown { background: #eee; color: #666; }
+  .doc { height: 100%; }
+  .empty { height: 100%; display: flex; align-items: center; justify-content: center; color: #999; border: 2px dashed #ddd; box-sizing: border-box; }
+  .todolist { margin: 6px 0; padding: 8px 12px; border: 1px solid #cfd8dc; border-radius: 8px; background: #fafafa; font-size: 13px; }
+  .tl-head { font-weight: 600; margin-bottom: 4px; } .tl-row { cursor: pointer; padding: 1px 0; } .tl-row.done { color: #888; text-decoration: line-through; }
+</style></head>
+<body><div id="wrap"><div id="a"></div><div id="b"></div></div>
+<script src="bundle.js"></script></body></html>

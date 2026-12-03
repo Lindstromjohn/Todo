@@ -1,0 +1,6 @@
+# Spike build output and dependencies (spikes are throwaway, see CLAUDE.md)
+**/bin/
+**/obj/
+**/node_modules/
+**/web/dist/
+**/results/

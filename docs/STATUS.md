@@ -1,38 +1,37 @@
-# Status (updated 2026-12-02)
+# Status (updated 2026-12-03)
 
 ## Phase and step
-Phase 1 (plan). Brief step 4 is complete: options decided and recorded in ADR-0006–0018. Next is the editor spike (ADR-0007), then step 5 (write the plan).
+Phase 1 (plan). The editor spike is done and the editor is decided (ADR-0019). Next is brief step 5: write the plan.
 
 ## Done this session
-- Step 3 (challenges, C1–C9) and step 4 (options D1–D13) written in `docs/architecture-options.md`.
-- Architecture review: 2 blockers and 13 majors, all addressed in revision 2. The main change was anchor occurrence tracking.
-- License audit: `docs/dependencies.md` created.
-  - About 38 dependencies pass.
-  - JsonSchema.Net and Devlooped.CredentialManager fail (maintenance-fee binaries).
-  - The Avalonia web view must be ≥ 12.0.
-  - Conditional: WebKitGTK, WebView2 Runtime, Neovim, SQLCipher, Zitadel.
-- User decisions, recorded as ADRs:
-  - Avalonia 12 (0006)
-  - the editor is chosen by a macOS spike, with an early Linux test in the skeleton (0007)
-  - PostgreSQL + EF Core 10 (0008)
-  - anchor tokens with occurrence tracking (0009)
-  - `%command` with sigils and a client-side C# parser (0010)
-  - REST with idempotent writes (0011)
-  - custom sync foundations and local drafts (0012)
-  - per-item keys, which refines ADR-0003 (0013)
-  - 30-day backups with a deletion journal (0014)
-  - server-stored settings (0015)
-  - a modular monolith with a host unit of work (0016)
-  - two separate trees (0017)
-  - minimal ops basics and a CI licence gate (0018)
-- Smaller decisions: no note history in v1 (FR-66), no object-storage abstraction until attachments (FR-67), Avalonia build-time telemetry is acceptable.
-- Updated `domain-model.md`, `requirements.md` (NFR-13–15, FR-65–67), `open-questions.md` and `CLAUDE.md`.
+- Editor spike (`spikes/editor/`, throwaway). Report: `docs/research/editor-spike.md`.
+  - **Automated results:** both editors start in < 0.7 s. Editor work per keystroke p95 is 2.4 ms (AvaloniaEdit) and 3 ms (CodeMirror). Bridge 1–2 ms. The anchor-logic self-tests pass in both.
+  - **Your evaluation:** AvaloniaEdit passed 1–8, but undo is per character and there are no code blocks. You preferred CodeMirror on every point.
+  - **Workbench extension (CodeMirror):**
+    - overlays over the web view work
+    - app shortcuts reach Avalonia natively
+    - ~42 MB and ~60 ms per extra pane
+    - embedded `%todos` block works
+    - focus tracking and empty-pane drop needed bridge messages (fixed and confirmed)
+- ADR-0019: CodeMirror 6 in NativeWebView, TypeScript editor package, AvaloniaEdit as fallback.
+- Requirements:
+  - NFR-01 reworded (editor work < 16 ms p95 + one web-view frame)
+  - NFR-05 TypeScript exception
+  - FR-31 hidden markers (Next)
+  - new FR-68–FR-74 (Next): tabs, split panes, note tree, per-note and global todo views, sublists, code blocks
+- Open questions: OQ-05 resolved. OQ-18 is now the Windows/Linux verification. New OQ-23 (does an indented `%todo` create a child todo?).
+- Added `spikes/.gitignore` (bin, obj, node_modules, dist, results).
 
 ## Next steps (in order)
-1. Editor spike in `spikes/editor/` on macOS (ADR-0007). The user keeps the Mac awake (on power, or `caffeinate -i`), and the timed runs happen with the screen unlocked. Output: `docs/research/editor-spike.md`, then an editor ADR.
-2. Step 5: write `docs/architecture.md` and `docs/implementation-plan.md` (M2a, M2b, phase 3 milestones, feature milestone order, definition of done, risks).
-3. Run `architecture-reviewer` on the full document set, fix blockers and majors, and present the plan.
+1. License-auditor update for the editor dependencies (running).
+2. Step 5: write `docs/architecture.md` and `docs/implementation-plan.md`:
+   - M2a: login, workspaces, quick capture, change log, CI, ops basics
+   - M2b: notes, CodeMirror editor and bridge, `%todo`, anchors, conflict path, local drafts, Linux/Windows editor test
+   - phase 3 milestones
+   - feature milestone order (including FR-68–74)
+   - definition of done, risks
+3. Run `architecture-reviewer` on the full document set, fix blockers and majors, present the plan.
 4. `/checkpoint`.
 
 ## Blocked on / waiting for the user
-- Nothing. The editor spike is scheduled to start on the morning of 2026-12-03, with the user present (the Mac stays awake; timed runs with the screen unlocked).
+- Nothing.
