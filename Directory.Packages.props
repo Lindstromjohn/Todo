@@ -1,0 +1,36 @@
+<!--
+  Central package management: projects reference NuGet packages WITHOUT a version
+  (<PackageReference Include="Name" />); the version for every package is set here, once.
+  Rules (docs/code-standards.md §12):
+  - exact versions only; a package is added in the slice that first uses it;
+  - every new package is checked by the license-auditor and recorded in docs/dependencies.md.
+-->
+<Project>
+
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <!-- Lets this file override the version of a transitive (indirect) dependency,
+         e.g. to patch a vulnerability. Every such pin gets a comment saying why. -->
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+
+  <!-- Lock files: packages.lock.json per project records the exact resolved version of every
+       package, including transitive ones. They are committed. On CI, restore fails if a lock
+       file is out of date instead of silently resolving new versions. -->
+  <PropertyGroup>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RestoreLockedMode Condition="'$(CI)' == 'true'">true</RestoreLockedMode>
+  </PropertyGroup>
+
+  <!-- Check all packages, including transitive ones, against known vulnerabilities on restore.
+       With warnings as errors (Directory.Build.props), a vulnerable package fails the build. -->
+  <PropertyGroup>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Added by the slices that use them. -->
+  </ItemGroup>
+
+</Project>

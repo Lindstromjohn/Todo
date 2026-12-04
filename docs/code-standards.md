@@ -12,7 +12,8 @@ Scope: production code in `src/` and `tests/`. Spikes are exempt. Enforced by to
 - **Make illegal states unrepresentable** where it's cheap: value objects for ids and anchors, enums over strings, required members.
 
 ## 2. Solution and module structure
-- Per server module: `Notes.<Module>.Contracts` (public API: interfaces, DTOs, events), `Notes.<Module>` (implementation, everything `internal`), `Notes.<Module>.Tests`. ArchUnitNET enforces that modules only reference each other's Contracts (ADR-0016).
+- **Root name: `TodoApp`** for all projects and namespaces (the product is called "todo" for now; `TodoApp` avoids clashing with the domain class `Todo`). Renaming later is a mechanical change.
+- Per server module: `TodoApp.<Module>.Contracts` (public API: interfaces, DTOs, events), `TodoApp.<Module>` (implementation, everything `internal`), `TodoApp.<Module>.Tests`. ArchUnitNET enforces that modules only reference each other's Contracts (ADR-0016).
 - **Inside a module: feature folders** (`Todos/Create/…`, `Todos/Complete/…`, plus `Domain/` for entities and value objects) rather than layers (`Domain/Application/Infrastructure`).
 - Folder = namespace. File-scoped namespaces. One top-level type per file, file named after it.
 - `internal` by default; `public` only in Contracts and in the host. `sealed` by default; unseal deliberately.
@@ -37,6 +38,7 @@ Scope: production code in `src/` and `tests/`. Spikes are exempt. Enforced by to
 - `await using` / `using` for disposables; no finalizers.
 
 ## 6. Naming and formatting (enforced by `.editorconfig` + `dotnet format` in CI)
+- Rules are in `.editorconfig`. Rules the standards state are build errors; matters of taste are editor suggestions. A few rules (IDE0049, IDE0003) only run in the IDE and in `dotnet format`, so Claude runs `dotnet format --verify-no-changes` before handing over a slice, and CI runs it on every push.
 - Microsoft .NET naming: `PascalCase` types/members, `camelCase` locals/parameters, `_camelCase` private fields, `I` prefix for interfaces, no Hungarian notation.
 - `var` when the type is obvious from the right-hand side; explicit type otherwise.
 - Braces always; one statement per line; expression-bodied members for one-liners.
