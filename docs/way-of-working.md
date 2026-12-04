@@ -38,7 +38,8 @@ flowchart LR
 - **Workspace:** open the repository folder in **VS Code**, and run Claude Code in VS Code, either through the **Claude Code VS Code extension** or the CLI in VS Code's integrated terminal, connected with `/ide`. Claude then sees the user's open file and selection, and proposed edits appear in VS Code's diff view.
 - **Reviewing a slice:** VS Code's **Source Control** view lists every uncommitted file. Clicking one shows a side-by-side diff. The PR tour gives the reading order. Questions can be asked in the Claude panel about a selected piece of code.
 - **C# support:** the C# Dev Kit extension in VS Code. JetBrains Rider is a strong alternative for C#, and Claude Code has a JetBrains plugin too. These are local developer tools, not product dependencies.
-- **Enforcement (optional):** Claude Code permission rules in the project's `.claude/settings.json` can *require approval* for `git commit` and *deny* `git push`, `gh pr merge` and similar commands, so the git rules are enforced by the tool and not only by instruction. To be set up only if the user agrees.
+- **Learning mode (since 2026-12-04):** the user has the `learning-output-style` plugin installed. At meaningful decision points in a slice (a key rule, a method body of 5–10 lines), Claude asks the user to write that piece instead of writing it, then reviews it. This is part of staying in touch with the code.
+- **Enforcement (in place since 2026-12-03):** Claude Code permission rules in `.claude/settings.json` *ask the user* before `git commit`, merge, rebase, reset, tag, branch deletion, `git -C …` and `gh api`, and *deny* `git push` and PR/release/repo/workflow commands via `gh`. Pushes are done by the user (`! git push` or VS Code's Sync). Prefix rules can't catch every form of a command, so the written rules above still apply.
 
 ## Stop rules: Claude stops and asks instead of continuing when
 - the work grows beyond the approved brief (in scope or in size)
@@ -94,5 +95,7 @@ What this slice deliberately doesn't do.
 ```
 
 ## Changelog
+- 2026-12-04, v2.2: learning mode (the user writes key pieces at decision points).
+- 2026-12-03, v2.1: git rules enforced by Claude Code permission rules.
 - 2026-12-03, v2: changes are reviewed **locally in the IDE before any commit**; commits only with per-task permission; no remote changes (push, PR, merge) without explicit instruction; tooling section (VS Code + Claude Code extension).
 - 2026-12-03, v1: the initial agreement. The user approves a design sketch before each piece of implementation (file structure, what goes where, member vs non-member functions). Slices of ~300–400 lines. Review in GitHub PRs, merged by the user. Light-touch checks at milestone close.

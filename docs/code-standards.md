@@ -65,6 +65,8 @@ Scope: production code in `src/` and `tests/`. Spikes are exempt. Enforced by to
 - Integration tests against real PostgreSQL via Testcontainers; no in-memory EF provider.
 - Test names state behaviour: `Complete_WhenAlreadyCompleted_IsIdempotent`.
 - Every bug fix starts with a failing test.
+- **Red/green TDD for logic-heavy code:** parsers (`Notes.Syntax`, anchor grammar), domain rules (revisions, promotion, `source_removed`), merge and sync logic. Write the failing test first, see it fail for the right reason, then make it pass with the simplest change, then refactor. For glue code (DI wiring, endpoint mapping, view bindings), tests written alongside are enough.
+- **Root cause before fix:** when something fails, find out *why* before changing code. Reproduce it, read the actual error and stack trace, form one hypothesis and test it; no "try changes until it passes". If the cause isn't understood, stop and say so (docs/way-of-working.md stop rules). The guided tour names the root cause of any bug fixed in a slice.
 
 ## 11. Comments and documentation
 - Comments explain **why**, not what. Link the requirement or ADR when the reason lives there (`// ADR-0020: one save in flight`).
@@ -80,6 +82,7 @@ Scope: production code in `src/` and `tests/`. Spikes are exempt. Enforced by to
 - One slice = one commit (or a few logical ones), on a `slice/<task>-<name>` branch (docs/way-of-working.md).
 
 ## Changelog
+- 2026-12-04: added red/green TDD for logic-heavy code and root cause before fix (ideas borrowed from the Superpowers plugin).
 - 2026-12-03: added principles: highly structured code, deliberate reuse (consult the user when unsure), readable over concise.
 - 2026-12-03: agreed. Choices: feature folders, in-house Result values, minimal APIs, DbContext directly, CommunityToolkit.Mvvm, xUnit v3 + Assert, hand-written fakes, free-form imperative commit messages.
 - 2026-12-03: first draft.

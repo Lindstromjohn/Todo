@@ -67,7 +67,7 @@ If a document doesn't exist yet, creating it is part of the current work.
 - The server is offered as hosted SaaS only; only the clients are distributed (ADR-0001).
 - End-to-end encryption, when built, is opt-in per workspace subtree (ADR-0003).
 - Auth: embedded ASP.NET Core Identity + OpenIddict, with real OIDC login already in the skeleton (ADR-0002).
-- Client UI: Avalonia 12 (ADR-0006). Editor: CodeMirror 6 in Avalonia's NativeWebView, written in TypeScript behind a C# bridge; AvaloniaEdit is the fallback if Linux fails (ADR-0019). Server DB: PostgreSQL + EF Core 10 (ADR-0008). API: REST + OpenAPI (ADR-0011).
+- Client UI: Avalonia 12 (ADR-0006). Editor: CodeMirror 6 in Avalonia's NativeWebView, written in TypeScript behind a C# bridge; AvaloniaEdit is the fallback if Linux fails (ADR-0019). Server DB: PostgreSQL + EF Core 11 (ADR-0022; ADR-0008). API: REST + OpenAPI (ADR-0011).
 - Notes link to todos through hidden anchor tokens with server-side occurrence tracking (ADR-0009). Commands use `%command` syntax, parsed on the client in C# (ADR-0010).
 - Modular monolith: Contracts + implementation per module, schema per module, a host-owned unit of work for note saves (ADR-0016). Full decision list: `docs/adr/README.md`.
 
@@ -84,6 +84,6 @@ Every dependency's licence must allow building the product with it and distribut
 
 ## Code standards (details: `docs/code-standards.md`, ADR-0021)
 
-- C# on current .NET LTS, with nullable reference types enabled and warnings treated as errors.
+- C# on .NET 11 (ADR-0022; upgrade to .NET 12+ before Nov 2028), with nullable reference types enabled and warnings treated as errors.
 - Organize by domain: modules own their data and expose explicit interfaces, with no reaching into another module's internals. Each module should be extractable into a separate service later.
 - Tests are written alongside features. The walking skeleton includes a CI pipeline that builds, tests and lints on every push.
