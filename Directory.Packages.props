@@ -31,6 +31,11 @@
 
   <ItemGroup>
     <!-- Added by the slices that use them. -->
+
+    <!-- Desktop client UI (ADR-0006), audited 2026-12-04 (docs/dependencies.md) -->
+    <PackageVersion Include="Avalonia" Version="12.2.1" />
+    <PackageVersion Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageVersion Include="Avalonia.Themes.Fluent" Version="12.2.1" />
   </ItemGroup>
 
 </Project>

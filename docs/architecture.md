@@ -203,22 +203,26 @@ flowchart LR
 ```
 /src
   /Server
-    Server.Host/                        # API host, endpoints, unit of work, cross-module use cases
-    Modules/<Module>/<Module>.Contracts/
-    Modules/<Module>/<Module>/          # implementation, DbContext, migrations
+    TodoApp.Server.Host/                # API host, endpoints, unit of work, cross-module use cases
+    Modules/<Module>/TodoApp.<Module>.Contracts/
+    Modules/<Module>/TodoApp.<Module>/  # implementation, DbContext, migrations
   /Client
-    Client.Core/  Notes.Syntax/  Editor.Abstractions/  Editor.CodeMirror/  Desktop/
+    TodoApp.Client.Core/  TodoApp.Notes.Syntax/  TodoApp.Editor.Abstractions/
+    TodoApp.Editor.CodeMirror/  TodoApp.Desktop/
     editor-web/                         # TypeScript + CodeMirror, built into Editor.CodeMirror assets
   /Shared
-    Contracts.Api/                      # generated DTOs / OpenAPI client
+    TodoApp.Contracts.Api/              # generated DTOs / OpenAPI client
 /tests
-  Server.*.Tests/  Client.*.Tests/  Architecture.Tests/  editor-web (node:test)
+  TodoApp.Server.*.Tests/  TodoApp.Client.*.Tests/  TodoApp.Architecture.Tests/  editor-web (node:test)
   /fixtures/anchor-grammar.json         # shared test vectors (C# and TS)
 /deploy   docker-compose.yml, Dockerfiles
 /docs     /spikes (throwaway)
 ```
 
-- **Build:** a single `.sln`, `Directory.Build.props` (nullable, warnings as errors, analyzers) and central package management (`Directory.Packages.props`). The editor package builds with npm + esbuild in an MSBuild target.
+- **Naming:** folder = project = assembly = root namespace, always prefixed `TodoApp.` (decided in 2a.1). Names of projects not yet created are provisional; each is confirmed in the slice that creates it (e.g. `TodoApp.Notes.Syntax` in 2b.2).
+- **Projects are created by the slice that first needs them**, not ahead of time. Created so far: `TodoApp.Server.Host`, `TodoApp.Desktop` (2a.1).
+
+- **Build:** a single `TodoApp.slnx` (XML solution format, the .NET 10+ default), `Directory.Build.props` (nullable, warnings as errors, analyzers) and central package management (`Directory.Packages.props`). The editor package builds with npm + esbuild in an MSBuild target.
 
 ## 10. Testing strategy
 

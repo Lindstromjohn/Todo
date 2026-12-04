@@ -7,8 +7,13 @@
 .vscode/
 *.swp
 
-# .NET (for when code arrives)
+# .NET build output and tooling
 bin/
 obj/
 *.user
 TestResults/
+*.binlog
+coverage*/
+
+# editor-web (TypeScript, from 2b.3)
+node_modules/
