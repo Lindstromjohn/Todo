@@ -38,7 +38,7 @@ Scope: production code in `src/` and `tests/`. Spikes are exempt. Enforced by to
 - `await using` / `using` for disposables; no finalizers.
 
 ## 6. Naming and formatting (enforced by `.editorconfig` + `dotnet format` in CI)
-- Rules are in `.editorconfig`. Rules the standards state are build errors; matters of taste are editor suggestions. A few rules (IDE0049, IDE0003) only run in the IDE and in `dotnet format`, so Claude runs `dotnet format --verify-no-changes` before handing over a slice, and CI runs it on every push.
+- Rules are in `.editorconfig`. Rules the standards state are build errors; matters of taste are editor suggestions. A few rules (IDE0049, IDE0003) only run in the IDE and in `dotnet format`, so Claude runs `dotnet format --verify-no-changes` before handing over a slice, and CI runs it on every pull request and on `main` (ADR-0023).
 - Microsoft .NET naming: `PascalCase` types/members, `camelCase` locals/parameters, `_camelCase` private fields, `I` prefix for interfaces, no Hungarian notation.
 - `var` when the type is obvious from the right-hand side; explicit type otherwise.
 - Braces always; one statement per line; expression-bodied members for one-liners.

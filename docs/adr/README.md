@@ -24,3 +24,5 @@
 | [0020](0020-note-save-and-anchor-protocol.md) | Note save and anchor protocol: atomic snapshots, collision rejection, guarded promotion | Accepted | 2026-12-03 |
 | [0021](0021-code-standards.md) | Code standards: feature folders, Result values, minimal APIs, DbContext directly, CommunityToolkit.Mvvm, xUnit v3, fakes | Accepted | 2026-12-03 |
 | [0022](0022-target-dotnet-11.md) | Target .NET 11 (EF Core 11, Npgsql 11.x); both .NET 10 and 11 supported to Nov 2028 | Accepted | 2026-12-04 |
+| [0023](0023-branch-strategy-and-ci-triggers.md) | GitHub Flow with merge commits; CI on pull requests and on main | Accepted | 2026-12-04 |
+| [0024](0024-public-repository-all-rights-reserved.md) | Make the repository public, with all rights reserved | Accepted | 2026-12-04 |
