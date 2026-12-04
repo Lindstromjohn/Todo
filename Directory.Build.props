@@ -1,0 +1,40 @@
+<!--
+  Shared build settings, imported automatically by every project below this folder.
+  Projects may override a setting only with a comment saying why.
+  Decisions: ADR-0021 (code standards), ADR-0022 (.NET 11), docs/code-standards.md §6.
+-->
+<Project>
+
+  <!-- Platform (ADR-0022) -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+  </PropertyGroup>
+
+  <!-- Language and compiler -->
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <!-- Code analysis: Microsoft's built-in rules, no third-party analyzers (for now) -->
+  <PropertyGroup>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <AnalysisMode>Recommended</AnalysisMode>
+    <!-- Style rules from .editorconfig are checked in every build, not only in the IDE -->
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <!-- Needed for the unused-usings rule (IDE0005) to run in the build -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <!-- XML docs are required only on public Contracts APIs (code standards §11) -->
+  <PropertyGroup Condition="'$(MSBuildProjectName.EndsWith(`.Contracts`))' != 'true'">
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <!-- Reproducible builds on CI (GitHub Actions sets CI=true) -->
+  <PropertyGroup Condition="'$(CI)' == 'true'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+</Project>

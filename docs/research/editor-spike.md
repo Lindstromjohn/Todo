@@ -125,6 +125,9 @@ The user wants tabs, several editors at once, a note tree, and todo views (globa
 
 **Conclusion:** the boundary costs are real but small and solvable. The bridge needs a few app-level messages beyond the editor ones: focus, drop-open and shortcuts. No airspace limitation was found on macOS. Windows was checked manually and approved; Linux was checked in a container, with one finding (drag and drop must be handled in Avalonia). See both sections above (OQ-18).
 
+## .NET 11 re-run (2026-12-04, macOS)
+Rebuilt for `net11.0` (SDK 11.0.100) before adopting .NET 11 (ADR-0022). CodeMirror: self-test 7/7, cold start 680 ms, keystroke p95 3 ms, frame p95 18 ms, bridge p95 1 ms. AvaloniaEdit: all pass. The first CodeMirror self-test and typing runs timed out once; all reruns passed and it didn't reproduce (likely first launch of a fresh build). `anchorSync` comes back empty on both .NET 10 and 11 today: a quirk of the spike's benchmark.
+
 ## Effort estimate (production editor, CodeMirror)
 | Item | Estimate (agent-assisted) |
 |---|---|

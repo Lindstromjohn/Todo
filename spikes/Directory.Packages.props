@@ -1,0 +1,8 @@
+<!-- Spikes are throwaway code and exempt from the code standards: this file stops the
+     repository-wide Directory.Packages.props (central package versions) from applying here,
+     so spikes keep their own versions in their project files. -->
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+</Project>

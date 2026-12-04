@@ -1,6 +1,6 @@
 # 0008. PostgreSQL with EF Core 10 and Npgsql 10.x
 
-- Status: Accepted
+- Status: Accepted (version numbers superseded by 0022: EF Core 11 + Npgsql 11.x)
 - Date: 2026-12-02
 - Requirements: FR-01, FR-10, FR-24, FR-50, NFR-01, NFR-07, NFR-08, NFR-09
 - Related: docs/research/database.md, docs/architecture-options.md D3

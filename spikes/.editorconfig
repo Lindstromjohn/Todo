@@ -1,0 +1,8 @@
+# Spikes are throwaway code and exempt from the code standards: `root = true` stops the
+# repository-wide .editorconfig (style and naming rules) from applying here.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true

@@ -1,0 +1,10 @@
+Copyright (c) 2026 John Lindström. All rights reserved.
+
+This repository is public so that its source can be read. It is not open source.
+
+No licence is granted to use, copy, modify, merge, publish, distribute, sublicense,
+host, run as a service, or sell this software or any part of it, in source or binary
+form, without the prior written permission of the copyright holder.
+
+Third-party components keep their own licences; see docs/dependencies.md and, once
+generated, THIRD-PARTY-NOTICES.
