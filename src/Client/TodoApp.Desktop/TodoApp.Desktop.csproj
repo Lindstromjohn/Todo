@@ -1,0 +1,20 @@
+<!-- The cross-platform desktop client (Avalonia 12, ADR-0006).
+     Framework, nullable, analyzers etc. come from Directory.Build.props. -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- An app, not a library; on Windows, WinExe also stops a console window from opening -->
+    <OutputType>WinExe</OutputType>
+    <!-- Declares Windows 10/11 support; NativeWebView needs it on Windows (editor spike) -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- XAML bindings are type-checked at compile time unless a view opts out -->
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+  </ItemGroup>
+
+</Project>

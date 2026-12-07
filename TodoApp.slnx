@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Client/">
+    <Project Path="src/Client/TodoApp.Desktop/TodoApp.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/src/Server/">
+    <Project Path="src/Server/TodoApp.Server.Host/TodoApp.Server.Host.csproj" />
+  </Folder>
+</Solution>

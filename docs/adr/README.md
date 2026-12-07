@@ -9,7 +9,7 @@
 | [0005](0005-optimistic-concurrency.md) | Optimistic concurrency on every write | Accepted | 2026-12-02 |
 | [0006](0006-avalonia-12-client-ui.md) | Use Avalonia 12 as the client UI framework | Accepted | 2026-12-02 |
 | [0007](0007-choose-editor-by-macos-spike.md) | Choose the editor through a macOS spike, with an early Linux test in the skeleton | Accepted | 2026-12-02 |
-| [0008](0008-postgresql-ef-core.md) | PostgreSQL with EF Core 10 and Npgsql 10.x | Accepted | 2026-12-02 |
+| [0008](0008-postgresql-ef-core.md) | PostgreSQL with EF Core 10 and Npgsql 10.x | Accepted (versions superseded by 0022) | 2026-12-02 |
 | [0009](0009-anchor-tokens-with-occurrence-tracking.md) | Link note lines to todos with anchor tokens and server-side occurrence tracking | Accepted (collision clause superseded by 0020) | 2026-12-02 |
 | [0010](0010-command-syntax-and-client-parser.md) | Command syntax: %command with sigil arguments, parsed on the client in C# | Accepted | 2026-12-02 |
 | [0011](0011-rest-api-with-idempotent-writes.md) | REST/JSON API with OpenAPI, idempotent writes and a change feed | Accepted | 2026-12-02 |
@@ -23,3 +23,6 @@
 | [0019](0019-codemirror-6-desktop-editor.md) | Use CodeMirror 6 in Avalonia's NativeWebView as the desktop editor | Accepted | 2026-12-03 |
 | [0020](0020-note-save-and-anchor-protocol.md) | Note save and anchor protocol: atomic snapshots, collision rejection, guarded promotion | Accepted | 2026-12-03 |
 | [0021](0021-code-standards.md) | Code standards: feature folders, Result values, minimal APIs, DbContext directly, CommunityToolkit.Mvvm, xUnit v3, fakes | Accepted | 2026-12-03 |
+| [0022](0022-target-dotnet-11.md) | Target .NET 11 (EF Core 11, Npgsql 11.x); both .NET 10 and 11 supported to Nov 2028 | Accepted | 2026-12-04 |
+| [0023](0023-branch-strategy-and-ci-triggers.md) | GitHub Flow with merge commits; CI on pull requests and on main | Accepted | 2026-12-04 |
+| [0024](0024-public-repository-all-rights-reserved.md) | Make the repository public, with all rights reserved | Accepted | 2026-12-04 |

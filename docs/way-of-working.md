@@ -25,8 +25,15 @@ flowchart LR
 3. **Implementation:** on a local branch named `slice/<task>-<short-name>`. Only what the brief covers. **Changes stay uncommitted.**
 4. **Local review:** Claude posts the guided tour (template below) in the chat. The user reviews the uncommitted diff in their IDE (see "Tooling") and asks questions or requests changes.
 5. **Commit:** **only when the user explicitly says so, for that specific slice.** Permission for one slice doesn't carry over to the next.
-6. **Remote:** **push, opening a PR, merging, deleting branches, tags, releases, or anything else that changes the GitHub repository happen only on the user's explicit instruction.** When asked to open a PR, the guided tour becomes its description. CI must be green before merge.
+6. **Remote:** **push, opening a PR, merging, deleting branches, tags, releases, or anything else that changes the GitHub repository happen only on the user's explicit instruction.** When asked to open a PR, the guided tour becomes its description. CI must be green before merge. Slices are merged with a **merge commit** (ADR-0023).
 7. **After merge:** update `docs/codebase-map.md` if the structure changed, and `docs/STATUS.md`. Then propose the next slice. **Only one slice is open at a time.**
+
+## Branches and CI (ADR-0023)
+- **GitHub Flow:** `main` is always releasable. Nobody pushes directly to `main`; this is agreed, not enforced by branch protection.
+- **Short-lived branches:** `slice/<task>-<short-name>` for slices; `docs/<name>` or `fix/<name>` for other work. Every branch reaches `main` through a PR.
+- **Merge method:** merge commit, so the reviewed step commits stay and `git log --first-parent main` lists the slices.
+- **CI runs on** `pull_request` (the merge gate) and on `push` to `main` (safety net, later deploys). There are no CI runs on branch pushes without a PR.
+- **Releases (phase 3):** a tag `vX.Y.Z` on `main`. A `release/x.y` branch is cut from the tag only for a hotfix to a shipped client.
 
 ## Git rules (hard)
 - Never commit without explicit permission for that task.
@@ -38,7 +45,8 @@ flowchart LR
 - **Workspace:** open the repository folder in **VS Code**, and run Claude Code in VS Code, either through the **Claude Code VS Code extension** or the CLI in VS Code's integrated terminal, connected with `/ide`. Claude then sees the user's open file and selection, and proposed edits appear in VS Code's diff view.
 - **Reviewing a slice:** VS Code's **Source Control** view lists every uncommitted file. Clicking one shows a side-by-side diff. The PR tour gives the reading order. Questions can be asked in the Claude panel about a selected piece of code.
 - **C# support:** the C# Dev Kit extension in VS Code. JetBrains Rider is a strong alternative for C#, and Claude Code has a JetBrains plugin too. These are local developer tools, not product dependencies.
-- **Enforcement (optional):** Claude Code permission rules in the project's `.claude/settings.json` can *require approval* for `git commit` and *deny* `git push`, `gh pr merge` and similar commands, so the git rules are enforced by the tool and not only by instruction. To be set up only if the user agrees.
+- **Learning mode (since 2026-12-04):** the user has the `learning-output-style` plugin installed. At meaningful decision points in a slice (a key rule, a method body of 5–10 lines), Claude asks the user to write that piece instead of writing it, then reviews it. This is part of staying in touch with the code.
+- **Enforcement (in place since 2026-12-03):** Claude Code permission rules in `.claude/settings.json` *ask the user* before `git commit`, merge, rebase, reset, tag, branch deletion, `git -C …` and `gh api`, and *deny* `git push` and PR/release/repo/workflow commands via `gh`. Pushes are done by the user (`! git push` or VS Code's Sync). Prefix rules can't catch every form of a command, so the written rules above still apply.
 
 ## Stop rules: Claude stops and asks instead of continuing when
 - the work grows beyond the approved brief (in scope or in size)
@@ -94,5 +102,8 @@ What this slice deliberately doesn't do.
 ```
 
 ## Changelog
+- 2026-12-04, v2.2: learning mode (the user writes key pieces at decision points).
+- 2026-12-03, v2.1: git rules enforced by Claude Code permission rules.
+- 2026-12-04, v3: branch model, merge method and CI triggers (ADR-0023).
 - 2026-12-03, v2: changes are reviewed **locally in the IDE before any commit**; commits only with per-task permission; no remote changes (push, PR, merge) without explicit instruction; tooling section (VS Code + Claude Code extension).
 - 2026-12-03, v1: the initial agreement. The user approves a design sketch before each piece of implementation (file structure, what goes where, member vs non-member functions). Slices of ~300–400 lines. Review in GitHub PRs, merged by the user. Light-touch checks at milestone close.
