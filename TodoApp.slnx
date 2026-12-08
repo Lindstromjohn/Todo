@@ -6,4 +6,7 @@
   <Folder Name="/src/Server/">
     <Project Path="src/Server/TodoApp.Server.Host/TodoApp.Server.Host.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TodoApp.Server.Host.Tests/TodoApp.Server.Host.Tests.csproj" />
+  </Folder>
 </Solution>

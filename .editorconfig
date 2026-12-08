@@ -158,3 +158,12 @@ dotnet_naming_style.prefix_t_pascal.capitalization = pascal_case
 dotnet_naming_style.prefix_t_pascal.required_prefix = T
 dotnet_naming_style.underscore_camel.capitalization = camel_case
 dotnet_naming_style.underscore_camel.required_prefix = _
+
+# ---------------------------------------------------------------------------------------------
+# Test projects
+# ---------------------------------------------------------------------------------------------
+[tests/**.cs]
+
+# Test names follow Method_Condition_Result (code standards §10). CA1707 (no underscores in
+# member names) protects public library APIs; tests are not one.
+dotnet_diagnostic.CA1707.severity = none

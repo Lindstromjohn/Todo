@@ -1,32 +1,28 @@
-# Status (updated 2026-12-04)
+# Status (updated 2026-12-07)
 
 ## Phase and step
-**Phase 2 (walking skeleton), task 2a.1 (SDK and setup) done: all 5 steps committed on `slice/2a.1-sdk-setup` (not pushed). Next: 2a.2 (CI).** Working on the local branch `slice/2a.1-sdk-setup` (not pushed). The user decides each choice step by step and reviews each file before the next step (agreed way of working for 2a.1).
+**Phase 2 (walking skeleton).** 2a.1 merged (PR #1). **Slice 2a.2.1 (CI workflow + first test project)** built on `slice/2a.2-ci`, uncommitted, awaiting the user's review.
 
-## Done (2026-12-03 – 2026-12-04)
-- Cross-platform editor checks (OQ-18): Windows approved on a real laptop (needs an `app.manifest`); Linux checked in a Docker container (`spikes/editor/linux/`), thresholds pass; drag and drop must be accepted by the Avalonia shell (architecture.md §2 updated). Report: `docs/research/editor-spike.md`.
-- Code standards agreed (`docs/code-standards.md`, ADR-0021), plus: highly structured, readable over concise, deliberate reuse (ask the user when unsure), red/green TDD for logic-heavy code, root cause before fix.
-- **.NET 11** chosen (ADR-0022; .NET 10 and 11 both supported to 14 Nov 2028). Spike re-run on net11.0 passes.
-- Git rules enforced by `.claude/settings.json` (commit etc. ask; push/PR denied). Learning mode plugin installed (active from the next session).
-- Root name for projects and namespaces: **`TodoApp`** (product called "todo" for now; avoids clashing with the class `Todo`).
-- 2a.1 steps, committed locally:
-  1. `global.json`: SDK 11.0.100, `latestFeature`, no previews (844ee8e)
-  2. `Directory.Build.props`: net11.0, nullable, implicit usings, warnings as errors always, analyzers Recommended, style in build, XML docs only in `*.Contracts` (fcb319e)
-  3. `Directory.Packages.props`: central versions, transitive pinning, lock files (locked on CI), vulnerability audit; packages added by the slices that use them (fcb319e)
-  4. `.editorconfig` + `.gitattributes`: standards = build errors, taste = suggestions, LF everywhere; `spikes/` opts out of all of it (fcb319e)
+## Done since 2026-12-04
+- Branch strategy and CI triggers (ADR-0023): GitHub Flow, merge commits, CI on PRs into `main` and pushes to `main`; no branch protection, by agreement. Trunk-based development may replace it later.
+- Repository public, all rights reserved (ADR-0024, `LICENSE`). History rewritten to the no-reply email; new repo `Lindstromjohn/Todo`; old repo deleted; local traces removed; `includeIf` in `~/.gitconfig` sets the no-reply email for everything under `~/todonotes/`.
+- 2a.2 split: 2a.2.1 (workflow + test project), 2a.2.2 (licence gate + notices). Other audits move to the slices that add each package.
 
-## Step 5: solution and projects (8203fb3)
-- Choices: `.slnx` solution; create only `TodoApp.Server.Host` and `TodoApp.Desktop` now (later projects come with their slices); full `TodoApp.` prefix (folder = project = assembly = namespace); `.gitignore` extended by hand; Avalonia views in XAML (`.axaml`).
-- `Avalonia.Desktop` and `Avalonia.Themes.Fluent` 12.2.1 audited: pass (new notice duties: ANGLE BSD-style, Tmds.DBus.Protocol MIT). `docs/dependencies.md` updated.
-- Docs: architecture.md §9 names, implementation-plan 2a.1 (`.slnx`), new `docs/codebase-map.md`.
-- Verified: solution and spike build with 0 warnings; `dotnet format --verify-no-changes` passes; host answers `GET /`; desktop starts without errors.
+## Slice 2a.2.1 (uncommitted)
+- `.github/workflows/ci.yml`; actions pinned by SHA (checkout v7.0.1, setup-dotnet v6.1.0); telemetry off.
+- `tests/TodoApp.Server.Host.Tests` with `GetRoot_ReturnsOkWithServerName` (written by the user).
+- xUnit v3 4.0.4 on Microsoft.Testing.Platform (`global.json`), `Microsoft.AspNetCore.Mvc.Testing` 11.0.0; audited 2026-12-07.
+- `.editorconfig`: CA1707 off under `tests/` (test naming convention).
+- Verified locally with the CI command sequence; the workflow itself runs on the first PR.
 
 ## Next steps (in order)
-1. 2a.2 (CI on GitHub Actions); it needs the user's first push. Propose CI path filters (docs-only changes skip the build).
+1. The user reviews 2a.2.1, gives commit permission, pushes and opens the PR; the first CI run is the workflow's test.
+2. Slice 2a.2.2: licence gate + `THIRD-PARTY-NOTICES` (tool research first).
+3. Then 2a.3 (server host).
 
 ## Notes for the next session
-- The user is an experienced engineer but **new to C# and .NET**: explain .NET concepts when they first appear.
-- The user wants to be heavily involved: one choice at a time (AskUserQuestion), explain what each file is for, test each step on throwaway projects in the scratchpad, never commit without permission.
+- The user is an experienced engineer but **new to C# and .NET**: explain .NET concepts when they first appear; the user likes to write small pieces (e.g. tests) with line-by-line guidance.
+- The user wants to be heavily involved: one choice at a time (AskUserQuestion), test each step in the scratchpad first, never commit without permission.
 
 ## Blocked on / waiting for the user
-- The first push of the branch (needed for CI in 2a.2), on the user's instruction.
+- Review of and commit permission for 2a.2.1.
