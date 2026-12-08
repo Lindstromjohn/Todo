@@ -215,12 +215,13 @@ flowchart LR
 /tests
   TodoApp.Server.*.Tests/  TodoApp.Client.*.Tests/  TodoApp.Architecture.Tests/  editor-web (node:test)
   /fixtures/anchor-grammar.json         # shared test vectors (C# and TS)
+/tools                                   # repo tooling, never shipped (e.g. TodoApp.Tools.Licences, ADR-0025)
 /deploy   docker-compose.yml, Dockerfiles
 /docs     /spikes (throwaway)
 ```
 
 - **Naming:** folder = project = assembly = root namespace, always prefixed `TodoApp.` (decided in 2a.1). Names of projects not yet created are provisional; each is confirmed in the slice that creates it (e.g. `TodoApp.Notes.Syntax` in 2b.2).
-- **Projects are created by the slice that first needs them**, not ahead of time. Created so far: `TodoApp.Server.Host`, `TodoApp.Desktop` (2a.1).
+- **Projects are created by the slice that first needs them**, not ahead of time. Created so far: `TodoApp.Server.Host`, `TodoApp.Desktop` (2a.1), `TodoApp.Tools.Licences` (2a.2.2b).
 
 - **Build:** a single `TodoApp.slnx` (XML solution format, the .NET 10+ default), `Directory.Build.props` (nullable, warnings as errors, analyzers) and central package management (`Directory.Packages.props`). The editor package builds with npm + esbuild in an MSBuild target.
 
