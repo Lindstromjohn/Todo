@@ -1,0 +1,18 @@
+<!-- In-house licence tooling for CI (ADR-0025): deny-list check now, third-party notices next.
+     Never shipped. Framework, nullable, analyzers etc. come from Directory.Build.props. -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NuGet.Versioning" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Everything here is internal; the tests may see it. -->
+    <InternalsVisibleTo Include="TodoApp.Tools.Licences.Tests" />
+  </ItemGroup>
+
+</Project>

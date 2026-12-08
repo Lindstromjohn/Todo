@@ -17,3 +17,6 @@ coverage*/
 
 # editor-web (TypeScript, from 2b.3)
 node_modules/
+
+# CI outputs (licence reports, notices)
+artifacts/

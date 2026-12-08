@@ -1,0 +1,22 @@
+[
+  {
+    "Id": "FluentAssertions",
+    "Versions": "[8.0.0, )",
+    "Reason": "Xceed Community licence from version 8: paid for commercial use (docs/dependencies.md)."
+  },
+  {
+    "Id": "Avalonia.Controls.WebView",
+    "Versions": "[11.3.11, 11.3.16]",
+    "Reason": "These versions require a paid Avalonia Accelerate licence; use 12.x (docs/dependencies.md)."
+  },
+  {
+    "Id": "JsonSchema.Net",
+    "Versions": "(, )",
+    "Reason": "The NuGet binary carries an Open Source Maintenance Fee Agreement; first affected version not established, so all versions are denied (docs/dependencies.md)."
+  },
+  {
+    "Id": "Devlooped.CredentialManager",
+    "Versions": "(, )",
+    "Reason": "The NuGet binary carries an Open Source Maintenance Fee Agreement; first affected version not established, so all versions are denied (docs/dependencies.md)."
+  }
+]

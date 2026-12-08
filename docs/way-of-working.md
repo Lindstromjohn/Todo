@@ -91,9 +91,12 @@ What this slice deliberately doesn't do.
 ## Template: PR guided tour
 
 ```markdown
-## What and why  (2–3 sentences, links to the brief and requirements)
-## Start reading here  (file:line of the entry point, then the order to read)
-## Call path  (request → … → database, or editor → bridge → …)
+## Intention  (what problem the slice solves and what the outcome is; links to the brief and requirements)
+## Data formats first  (only when needed to follow the code: an example of each JSON/YAML file or message involved)
+## Walkthrough  (start at the logical entry point of what this slice built and follow the execution path step by step:
+##              quote each piece of code where it runs, state its intention unless the code makes it obvious,
+##              explain new C#/.NET constructs where they appear, show example JSON/YAML wherever data is read or written;
+##              end with how the tests exercise the same path)
 ## Decisions I made while coding  (anything not in the brief, with a reason)
 ## Deviations from the brief  (none / list)
 ## Unsure about  (where I'd like your eyes)
@@ -104,6 +107,7 @@ What this slice deliberately doesn't do.
 ## Changelog
 - 2026-12-04, v2.2: learning mode (the user writes key pieces at decision points).
 - 2026-12-03, v2.1: git rules enforced by Claude Code permission rules.
+- 2026-12-08, v4: guided tours are execution walkthroughs: intention, data formats when needed, then from the logical entry point step by step with the intention of each piece and example JSON/YAML.
 - 2026-12-04, v3: branch model, merge method and CI triggers (ADR-0023).
 - 2026-12-03, v2: changes are reviewed **locally in the IDE before any commit**; commits only with per-task permission; no remote changes (push, PR, merge) without explicit instruction; tooling section (VS Code + Claude Code extension).
 - 2026-12-03, v1: the initial agreement. The user approves a design sketch before each piece of implementation (file structure, what goes where, member vs non-member functions). Slices of ~300–400 lines. Review in GitHub PRs, merged by the user. Light-touch checks at milestone close.

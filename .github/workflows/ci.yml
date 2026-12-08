@@ -60,6 +60,23 @@ jobs:
       - name: Build
         run: dotnet build TodoApp.slnx --configuration Release --no-restore
 
+      # The same check as the gate, written as JSON for our own licence tool.
+      - name: Licence report
+        run: >-
+          dotnet nuget-license
+          --input TodoApp.slnx
+          --include-transitive
+          --allowed-license-types licences/allowed-licences.json
+          --override-package-information licences/overrides.json
+          --output Json
+          --file-output artifacts/licences.json
+
+      # Packages that need a paid licence despite permissive-looking metadata (ADR-0025).
+      - name: Deny-list check
+        run: >-
+          dotnet run --project tools/TodoApp.Tools.Licences --configuration Release --no-build --
+          check-denied artifacts/licences.json licences/denied-packages.json
+
       - name: Check formatting and IDE-only style rules
         run: dotnet format TodoApp.slnx --verify-no-changes --no-restore
 
