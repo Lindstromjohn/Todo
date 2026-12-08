@@ -43,6 +43,20 @@ jobs:
       - name: Restore (locked)
         run: dotnet restore TodoApp.slnx
 
+      # Tools pinned in dotnet-tools.json (nuget-license, ADR-0025).
+      - name: Restore .NET tools
+        run: dotnet tool restore
+
+      # Every package in the solution, including transitive ones, must have an allowed licence
+      # or a reviewed override. Runs before the build: a forbidden package stops the run early.
+      - name: Licence gate
+        run: >-
+          dotnet nuget-license
+          --input TodoApp.slnx
+          --include-transitive
+          --allowed-license-types licences/allowed-licences.json
+          --override-package-information licences/overrides.json
+
       - name: Build
         run: dotnet build TodoApp.slnx --configuration Release --no-restore
 
