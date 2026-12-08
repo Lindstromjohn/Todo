@@ -28,3 +28,4 @@
 | [0024](0024-public-repository-all-rights-reserved.md) | Make the repository public, with all rights reserved | Accepted | 2026-12-04 |
 | [0025](0025-licence-gate-and-notices.md) | Licence gate with nuget-license; third-party notices from a small in-house tool | Accepted | 2026-12-08 |
 | [0026](0026-native-components-in-notices.md) | Native components are reviewed entries, not allow-list licences; notices print each licence text once | Accepted | 2026-12-08 |
+| [0027](0027-correlation-id-request-logging-openapi.md) | W3C trace ID as correlation ID; allow-listed request logging; OpenAPI served in Development only | Accepted | 2026-12-08 |

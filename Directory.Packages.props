@@ -37,6 +37,9 @@
     <PackageVersion Include="Avalonia.Desktop" Version="12.2.1" />
     <PackageVersion Include="Avalonia.Themes.Fluent" Version="12.2.1" />
 
+    <!-- Server (not distributed): OpenAPI document generation, audited 2026-12-08 -->
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
+
     <!-- Repo tooling (not shipped): version ranges for the licence deny-list (ADR-0025) -->
     <PackageVersion Include="NuGet.Versioning" Version="8.0.0" />
 

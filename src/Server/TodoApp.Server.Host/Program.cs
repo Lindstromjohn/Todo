@@ -1,7 +1,21 @@
-WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
-WebApplication app = builder.Build();
+using TodoApp.Server.Host.Health;
+using TodoApp.Server.Host.Observability;
 
-// Placeholder endpoint until 2a.3 adds health checks and the API.
-app.MapGet("/", () => "TodoApp server");
+// The server's composition root: registers services, then builds the request pipeline in order.
+
+WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
+builder.AddObservability();
+builder.Services.AddHealth();
+builder.Services.AddProblemDetails();
+builder.Services.AddOpenApi();
+
+WebApplication app = builder.Build();
+app.UseObservability();
+app.UseExceptionHandler();
+app.MapHealthEndpoints();
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+}
 
 app.Run();
