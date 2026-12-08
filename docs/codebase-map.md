@@ -12,11 +12,13 @@ Where things live in the code. The planned full layout is in `architecture.md` �
 | `Directory.Packages.props` | The one place NuGet package versions are set (central package management, lock files, audit) |
 | `.editorconfig` | Code style and analyzer severities; standards are build errors |
 | `.gitattributes` / `.gitignore` | LF line endings; ignored build output |
-| `.github/workflows/ci.yml` | CI on PRs into `main` and pushes to `main` (ADR-0023): Linux restore, licence gate, build, licence report + deny-list check, format check, test; desktop build on macOS and Windows |
+| `.github/workflows/ci.yml` | CI on PRs into `main` and pushes to `main` (ADR-0023): Linux restore, licence gate, build, licence report + deny-list check, notices (uploaded as the `licences` artifact), format check, test; desktop build on macOS and Windows |
 | `LICENSE` | All rights reserved (ADR-0024) |
 | `dotnet-tools.json` | .NET local tools pinned for this repo (`dotnet tool restore`): `nuget-license` 4.0.19 |
 | `licences/allowed-licences.json` | Licence gate allow-list (ADR-0025): MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC |
 | `licences/denied-packages.json` | Deny-list: packages needing a paid licence despite permissive metadata, as NuGet version ranges with reasons (ADR-0025) |
+| `licences/bundled-components.json` | Third-party code compiled into native libraries, per exact package version, with licences, copyright and required credits (ADR-0026) |
+| `licences/texts/` | One licence text per identifier (`MIT.txt`, `FTL.txt`, …); sources in its README |
 | `licences/overrides.json` | Reviewed licence facts per exact package version (each has a row in `docs/dependencies.md`) |
 
 ## Projects
@@ -24,7 +26,7 @@ Where things live in the code. The planned full layout is in `architecture.md` �
 | Project | Kind | Entry point | Purpose | Since |
 |---|---|---|---|---|
 | `src/Server/TodoApp.Server.Host` | ASP.NET Core web app | `Program.cs` | Server composition root. Now: one placeholder endpoint `GET /` | 2a.1 |
-| `tools/TodoApp.Tools.Licences` | Console app (CI only) | `Program.cs` | `check-denied <report> <deny-list>`: fails CI on deny-listed packages. Logic in static functions: `Reports/LicenceReportReader`, `DenyList/DenyListReader`, `DenyList/DenyListCheck` | 2a.2.2b |
+| `tools/TodoApp.Tools.Licences` | Console app (CI only) | `Program.cs` | `Program.cs` picks a command in `Commands/`: `check-denied` (deny-list, `DenyList/`) and `notices` (THIRD-PARTY-NOTICES, `Notices/`: `NoticesCheck` finds gaps, `NoticesComposer` writes the text). Shared report reading in `Reports/` | 2a.2.2b |
 | `src/Client/TodoApp.Desktop` | Avalonia 12 desktop app | `Program.cs` → `App.axaml.cs` → `MainWindow` | Desktop client. Now: an empty window | 2a.1 |
 
 Each project folder holds a `packages.lock.json` (committed) with the exact resolved package versions.
@@ -33,7 +35,7 @@ Each project folder holds a `packages.lock.json` (committed) with the exact reso
 
 | Project | Covers | Since |
 |---|---|---|
-| `tests/TodoApp.Tools.Licences.Tests` | Deny-list matching (ranges, case-insensitive ids), report and deny-list parsing | 2a.2.2b |
+| `tests/TodoApp.Tools.Licences.Tests` | Deny-list matching, notices completeness and layout, all three file readers | 2a.2.2b–c |
 | `tests/TodoApp.Server.Host.Tests` | Smoke test: the host starts in memory (`WebApplicationFactory<Program>`) and answers `GET /` | 2a.2.1 |
 
 Run all tests with `dotnet test` (xUnit v3 on Microsoft.Testing.Platform, set in `global.json`).

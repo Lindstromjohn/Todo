@@ -113,4 +113,4 @@ Source: `docs/brief.md` plus the user's answers of 2026-12-02 (questions Q1–Q1
 | NFR-12 | Code quality: modules by domain, explicit interfaces, nullable enabled, warnings as errors, tests with features, CI on every pull request and on `main` (ADR-0023). | Now |
 | NFR-13 | Operational basics: JSON logs with correlation IDs, health endpoints, separate migration step, enforced content-free logging (ADR-0018). OpenTelemetry and a log backend in phase 3. | Now (basics), Next (rest) |
 | NFR-14 | Unsaved note buffers are kept in a local draft file and restored after a crash or restart, so a lost connection never loses typing (ADR-0012). | Now |
-| NFR-15 | CI licence gate: fails on non-permissive licences or maintenance-fee agreements in NuGet/npm lockfiles, and generates a notices file (ADR-0018, ADR-0025). | Now |
+| NFR-15 | CI licence gate: fails on non-permissive licences or maintenance-fee agreements in NuGet/npm lockfiles, and generates a notices file (ADR-0018, ADR-0025, ADR-0026). | Now |
