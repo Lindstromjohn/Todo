@@ -1,0 +1,73 @@
+# CI: the merge gate for every pull request into main, and a safety net after each merge (ADR-0023).
+# Linux builds, lints and tests everything; macOS and Windows prove the desktop client builds there.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+    paths-ignore: ["docs/**", "**/*.md"]
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "**/*.md"]
+
+# Least privilege: the workflow can read the repo, nothing else (public repo, ADR-0024).
+permissions:
+  contents: read
+
+# A new push to the same PR cancels the run that is still going for the older commit.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Turns off .NET CLI and Microsoft.Testing.Platform telemetry.
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+  # GitHub also sets CI=true, which switches restore to locked mode (Directory.Packages.props).
+
+jobs:
+  build-test:
+    name: Build, lint and test (Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Actions are pinned to full commit SHAs; the comment names the release.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+          cache: true
+          cache-dependency-path: "**/packages.lock.json"
+
+      - name: Restore (locked)
+        run: dotnet restore TodoApp.slnx
+
+      - name: Build
+        run: dotnet build TodoApp.slnx --configuration Release --no-restore
+
+      - name: Check formatting and IDE-only style rules
+        run: dotnet format TodoApp.slnx --verify-no-changes --no-restore
+
+      - name: Test
+        run: dotnet test --solution TodoApp.slnx --configuration Release --no-build
+
+  client-build:
+    name: Build desktop client (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+          cache: true
+          cache-dependency-path: "**/packages.lock.json"
+
+      - name: Build
+        run: dotnet build src/Client/TodoApp.Desktop/TodoApp.Desktop.csproj --configuration Release

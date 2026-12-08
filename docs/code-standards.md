@@ -62,7 +62,7 @@ Scope: production code in `src/` and `tests/`. Spikes are exempt. Enforced by to
 - Bridge message types defined once and mirrored in C#; a test checks they match.
 
 ## 10. Tests
-- **Framework: xUnit v3 with the built-in `Assert`.** No assertion library for now (Shouldly may be proposed later if messages feel weak). **No FluentAssertions** (licence, see `docs/dependencies.md`).
+- **Framework: xUnit v3 with the built-in `Assert`**, run by Microsoft.Testing.Platform (`global.json`). Test projects live in `tests/TodoApp.<Project>.Tests/`; CA1707 is off there so test names can use underscores. No assertion library for now (Shouldly may be proposed later if messages feel weak). **No FluentAssertions** (licence, see `docs/dependencies.md`).
 - **Test doubles: hand-written fakes** (plus Microsoft's `FakeTimeProvider`); NSubstitute only when a fake would clearly be more work. No Moq.
 - Integration tests against real PostgreSQL via Testcontainers; no in-memory EF provider.
 - Test names state behaviour: `Complete_WhenAlreadyCompleted_IsIdempotent`.
