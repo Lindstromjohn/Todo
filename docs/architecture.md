@@ -173,8 +173,10 @@ sequenceDiagram
 ## 7. Observability and operations (ADR-0018)
 
 - **Now:**
-  - JSON logs to stdout with a correlation ID per request
+  - JSON logs to stdout with a correlation ID per request: the W3C TraceId, returned as `X-Correlation-ID` (ADR-0027)
+  - one request line per request with allow-listed fields only: method, path, status, duration (ADR-0027)
   - `/health/live` and `/health/ready` (database reachable, migrations applied)
+  - the OpenAPI document at `/openapi/v1.json`, in Development only (ADR-0027)
   - the CI licence gate
 - **Phase 3:** OpenTelemetry traces and metrics, a central log backend, alerting, backups with a restore runbook.
 

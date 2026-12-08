@@ -1,4 +1,9 @@
 <!-- The server's composition root: hosts the HTTP API and wires the modules together (architecture.md §9).
      Framework, nullable, analyzers etc. come from Directory.Build.props. -->
 <Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+  </ItemGroup>
+
 </Project>
