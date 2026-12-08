@@ -1,4 +1,4 @@
-# Codebase map (updated 2026-12-07)
+# Codebase map (updated 2026-12-08)
 
 Where things live in the code. The planned full layout is in `architecture.md` ยง9; this file lists only what exists.
 
@@ -12,8 +12,11 @@ Where things live in the code. The planned full layout is in `architecture.md` ย
 | `Directory.Packages.props` | The one place NuGet package versions are set (central package management, lock files, audit) |
 | `.editorconfig` | Code style and analyzer severities; standards are build errors |
 | `.gitattributes` / `.gitignore` | LF line endings; ignored build output |
-| `.github/workflows/ci.yml` | CI on PRs into `main` and pushes to `main` (ADR-0023): Linux restore, build, format check, test; desktop build on macOS and Windows |
+| `.github/workflows/ci.yml` | CI on PRs into `main` and pushes to `main` (ADR-0023): Linux restore, licence gate, build, format check, test; desktop build on macOS and Windows |
 | `LICENSE` | All rights reserved (ADR-0024) |
+| `dotnet-tools.json` | .NET local tools pinned for this repo (`dotnet tool restore`): `nuget-license` 4.0.19 |
+| `licences/allowed-licences.json` | Licence gate allow-list (ADR-0025): MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC |
+| `licences/overrides.json` | Reviewed licence facts per exact package version (each has a row in `docs/dependencies.md`) |
 
 ## Projects
 
