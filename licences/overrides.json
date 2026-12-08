@@ -4,5 +4,11 @@
     "Version": "2.1.27548.20260419",
     "License": "BSD-3-Clause",
     "Copyright": "Copyright 2018 The ANGLE Project Authors"
+  },
+  {
+    "Id": "Tmds.DBus.Protocol",
+    "Version": "0.94.1",
+    "License": "MIT",
+    "Copyright": "Copyright 2006 Alp Toker <alp@atoker.com>; Copyright 2010 Other Contributors; Copyright 2016 Tom Deseyn <tom.deseyn@gmail.com>"
   }
 ]
