@@ -1,3 +1,4 @@
+using TodoApp.Server.Host.Database;
 using TodoApp.Server.Host.Health;
 using TodoApp.Server.Host.Observability;
 
@@ -6,10 +7,12 @@ using TodoApp.Server.Host.Observability;
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 builder.AddObservability();
 builder.Services.AddHealth();
+builder.Services.AddDatabase();
 builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
 
 WebApplication app = builder.Build();
+app.EnsureDatabaseConfigured();
 app.UseObservability();
 app.UseExceptionHandler();
 app.MapHealthEndpoints();

@@ -4,6 +4,12 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Npgsql" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Host internals (unit of work, filters) are internal; the host's tests may see them. -->
+    <InternalsVisibleTo Include="TodoApp.Server.Host.Tests" />
   </ItemGroup>
 
 </Project>
