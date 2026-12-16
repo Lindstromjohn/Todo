@@ -39,12 +39,15 @@
 
     <!-- Server (not distributed): OpenAPI document generation, audited 2026-12-08 -->
     <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
+    <!-- Server: PostgreSQL driver and connection pool (ADR-0008, ADR-0016), audited 2026-12-08 -->
+    <PackageVersion Include="Npgsql" Version="11.0.0" />
 
     <!-- Repo tooling (not shipped): version ranges for the licence deny-list (ADR-0025) -->
     <PackageVersion Include="NuGet.Versioning" Version="8.0.0" />
 
     <!-- Tests (not shipped) -->
     <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.0" />
+    <PackageVersion Include="Testcontainers.PostgreSql" Version="4.17.0" />
     <PackageVersion Include="xunit.v3" Version="4.0.4" />
   </ItemGroup>
 
